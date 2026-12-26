@@ -1,0 +1,45 @@
+/* The questions visitors can tap, and your answers. Edit the words freely.
+   sip: true makes the character take a sip after answering.
+   gallery: true hides the question while the art gallery isn't connected.
+   show: [button text, where it goes]   todo: true keeps it off the published site until you're happy with it (then delete it) */
+const CHAT = [
+  { ask: "What do you do?", say: "I'm a CS student at Manipal University Jaipur, and I'm into AI. I also care way too much about how things look." },
+  { ask: "What have you built?", say: "Web apps, AI that can see, and algorithms for messy problems. Too much for one speech bubble, so go have a look!", show: ["See my projects", "#work"] },
+  { ask: "Where have you worked?", say: "I was an AI/ML intern at Capgemini in summer 2026, working on multi-agent systems and AI red teaming. Before that, I did front-end at raahi.online.", show: ["See my experience", "#experience"] },
+  { ask: "What are you drinking?", say: "Strawberry matcha! Watch.", sip: true },
+  { ask: "What do you do for fun?", say: "Playing one song until everyone around me knows the words, hunting for good matcha, and redecorating things that were already fine.", todo: true },
+  { ask: "Can I draw you something?", say: "Yes please! Everyone who visits gets one card in my art gallery.", show: ["Go to the art gallery", "#art"], gallery: true },
+  { ask: "How do I reach you?", say: "Email is best. I'm on LinkedIn too.", show: ["Get in touch", "#contact"] }
+];
+
+(() => {
+  const local = location.protocol === "file:" || ["localhost", "127.0.0.1"].includes(location.hostname);
+  const calm = document.documentElement.classList.contains("calm");
+  const bubble = document.getElementById("bubble"), asks = document.getElementById("asks");
+  let timer, again;
+  bubble.textContent = "Hi! Pick a question and I'll answer.";
+  CHAT.filter(c => (local || !c.todo) && !(c.gallery && document.getElementById("art").hidden)).forEach(c => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = c.ask;
+    b.onclick = () => {
+      asks.querySelectorAll("[aria-pressed]").forEach(n => n.removeAttribute("aria-pressed"));
+      b.setAttribute("aria-pressed", "true"); b.classList.add("asked");
+      window.lookAt(innerWidth > innerHeight ? 15 : 0, -2);
+      clearTimeout(timer); clearTimeout(again);
+      window.setTalk(true);
+      if (!calm) { bubble.classList.add("typing"); bubble.innerHTML = "<i></i><i></i><i></i>"; }
+      timer = setTimeout(() => {
+        bubble.classList.remove("typing");
+        bubble.textContent = c.say;
+        if (c.show) {
+          const a = document.createElement("a");
+          a.href = c.show[1]; a.textContent = c.show[0];
+          bubble.append(" ", a);
+        }
+        window.lookAt(0, -2);
+        again = setTimeout(() => { window.setTalk(false); if (c.sip) window.sipNow(); }, c.sip ? 700 : 1800 + c.say.length * 45);   // free to sip again once it's read
+      }, calm ? 0 : 750);
+    };
+    asks.append(b);
+  });
+})();

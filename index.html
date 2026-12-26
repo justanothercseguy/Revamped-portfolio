@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adhya Jain | Portfolio</title>
+  <meta name="description" content="Adhya Jain is a computer science student in AI and machine learning at Manipal University Jaipur. See the projects and try the live demos.">
+  <meta name="theme-color" content="#f3eefb">
+  <link rel="icon" href="assets/avatar.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip" href="#work">Skip to projects</a>
+
+<header class="top">
+  <a href="#top" class="top-name">Adhya Jain</a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#experience">Experience</a>
+    <a href="#art" data-gallery>Art gallery</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- 1. The character, and the sentence on their laptop -->
+<section class="opening" id="top">
+  <div class="pin">
+    <div class="hello" id="hello">
+      <h1>Adhya Jain</h1>
+      <p>Software engineering and AI/ML, with a designer's eye.</p>
+      <div class="sign" id="sign">
+        <button type="button" class="disc" id="signPlay" aria-label="Play music"><i aria-hidden="true"></i></button>
+        <button type="button" class="sign-song" id="signOpen" aria-expanded="false" aria-controls="tunes"><span id="signState">Paused</span><b id="signTitle"></b><u>Change song</u></button>
+      </div>
+    </div>
+
+    <div class="figure" id="figure" aria-hidden="true">
+      <img id="body" alt="">
+      <div class="glass" id="glass"></div>
+      <canvas id="head"></canvas>
+      <canvas id="sip"></canvas>
+      <div class="notes" id="notes"></div>
+    </div>
+
+    <div class="screen" id="screen">
+      <!-- Your soft board. The words on it are yours to edit. -->
+      <div class="intro" id="intro">
+        <div class="board-wrap" id="boardWrap">
+          <div class="flipper" id="flipper">
+
+            <!-- Front: your introduction and everything pinned around it -->
+            <div class="side front" id="front"><div class="stage">
+              <svg class="lights" viewBox="0 0 1000 90" aria-hidden="true"><defs><radialGradient id="glow"><stop offset="0" stop-color="#fff3c4" stop-opacity=".95"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient><g id="bulb"><circle cy="9" r="22" fill="url(#glow)"/><path d="M-2.500-2h5v5h-5z" fill="#7d6a86"/><path d="M0 3c5 4 6 9 0 16c-6-7-5-12 0-16z" fill="#fffbe6"/></g></defs><path d="M-265 6Q-137.5 96 -10 6Q117.5 96 245 6Q372.5 96 500 6Q627.5 96 755 6Q882.5 96 1010 6Q1137.5 96 1265 6" fill="none" stroke="#7d6a86" stroke-width="1.6"/><use href="#bulb" x="-234" y="25"/><use href="#bulb" x="-186" y="45"/><use href="#bulb" x="-138" y="51"/><use href="#bulb" x="-89" y="45"/><use href="#bulb" x="-41" y="25"/><use href="#bulb" x="21" y="25"/><use href="#bulb" x="69" y="45"/><use href="#bulb" x="118" y="51"/><use href="#bulb" x="166" y="45"/><use href="#bulb" x="214" y="25"/><use href="#bulb" x="276" y="25"/><use href="#bulb" x="324" y="45"/><use href="#bulb" x="372" y="51"/><use href="#bulb" x="421" y="45"/><use href="#bulb" x="469" y="25"/><use href="#bulb" x="531" y="25"/><use href="#bulb" x="579" y="45"/><use href="#bulb" x="628" y="51"/><use href="#bulb" x="676" y="45"/><use href="#bulb" x="724" y="25"/><use href="#bulb" x="786" y="25"/><use href="#bulb" x="834" y="45"/><use href="#bulb" x="882" y="51"/><use href="#bulb" x="931" y="45"/><use href="#bulb" x="979" y="25"/><use href="#bulb" x="1041" y="25"/><use href="#bulb" x="1089" y="45"/><use href="#bulb" x="1138" y="51"/><use href="#bulb" x="1186" y="45"/><use href="#bulb" x="1234" y="25"/></svg>
+              <div class="item gingham"></div>
+              <div class="item letter"><img class="bow" src="assets/board/bow.webp" alt="">
+                <h2>Hi, I'm Adhya.</h2>
+                <p>I study computer science in Jaipur, build with AI, and will happily lose an hour to getting one shade of purple right.</p>
+                <p>I started with front-end because I love making things look good. Now I also make them think: AI models that see, agents that team up, algorithms that crack hard problems, and web apps that go from first sketch to live site.</p>
+                <p>Usually found with headphones on and a strawberry matcha.</p>
+              </div>
+              <img class="item strip" src="assets/board/strip.webp" alt="A photo booth strip of Adhya's 3D character: smiling, pouting, sticking a tongue out, and posing in heart sunglasses">
+              <figure class="item card jaipur"><svg viewBox="0 0 300 200" aria-hidden="true"><rect width="300" height="200" fill="#ffd9a0"/><circle cx="236" cy="50" r="22" fill="#fff3cf"/><path fill="#e8837b" d="M92.0 56V30h116v26z"/><path fill="#f7b4a4" d="M96.0 32c0-9 5-10 10.0-15c5 5 10.0 6 10.0 15z"/><path fill="#7c2f3f" d="M101.0 51v-10c0-5 3-6 5-8c2 2 5 3 5 8v10z"/><path fill="#fff0d9" d="M123.0 51v-10c0-5 3-6 5-8c2 2 5 3 5 8v10z"/><path fill="#f7b4a4" d="M140.0 32c0-9 5-10 10.0-15c5 5 10.0 6 10.0 15z"/><path fill="#fff0d9" d="M145.0 51v-10c0-5 3-6 5-8c2 2 5 3 5 8v10z"/><path fill="#7c2f3f" d="M167.0 51v-10c0-5 3-6 5-8c2 2 5 3 5 8v10z"/><path fill="#f7b4a4" d="M184.0 32c0-9 5-10 10.0-15c5 5 10.0 6 10.0 15z"/><path fill="#fff0d9" d="M189.0 51v-10c0-5 3-6 5-8c2 2 5 3 5 8v10z"/><path fill="#dd746d" d="M70.0 86V60h160v26z"/><path fill="#fff0d9" d="M79.0 81v-10c0-5 3-6 5-8c2 2 5 3 5 8v10z"/><path fill="#f7b4a4" d="M96.0 62c0-9 5-10 10.0-15c5 5 10.0 6 10.0 15z"/><path fill="#fff0d9" d="M101.0 81v-10c0-5 3-6 5-8c2 2 5 3 5 8v10z"/><path fill="#7c2f3f" d="M123.0 81v-10c0-5 3-6 5-8c2 2 5 3 5 8v10z"/><path fill="#f7b4a4" d="M140.0 62c0-9 5-10 10.0-15c5 5 10.0 6 10.0 15z"/><path fill="#fff0d9" d="M145.0 81v-10c0-5 3-6 5-8c2 2 5 3 5 8v10z"/><path fill="#fff0d9" d="M167.0 81v-10c0-5 3-6 5-8c2 2 5 3 5 8v10z"/><path fill="#f7b4a4" d="M184.0 62c0-9 5-10 10.0-15c5 5 10.0 6 10.0 15z"/><path fill="#7c2f3f" d="M189.0 81v-10c0-5 3-6 5-8c2 2 5 3 5 8v10z"/><path fill="#fff0d9" d="M211.0 81v-10c0-5 3-6 5-8c2 2 5 3 5 8v10z"/><path fill="#e8837b" d="M48.0 118V90h204v28z"/><path fill="#f7b4a4" d="M52.0 92c0-9 5-10 10.0-15c5 5 10.0 6 10.0 15z"/><path fill="#fff0d9" d="M57.0 113v-10c0-5 3-6 5-8c2 2 5 3 5 8v10z"/><path fill="#7c2f3f" d="M79.0 113v-10c0-5 3-6 5-8c2 2 5 3 5 8v10z"/><path fill="#f7b4a4" d="M96.0 92c0-9 5-10 10.0-15c5 5 10.0 6 10.0 15z"/><path fill="#fff0d9" d="M101.0 113v-10c0-5 3-6 5-8c2 2 5 3 5 8v10z"/><path fill="#fff0d9" d="M123.0 113v-10c0-5 3-6 5-8c2 2 5 3 5 8v10z"/><path fill="#f7b4a4" d="M140.0 92c0-9 5-10 10.0-15c5 5 10.0 6 10.0 15z"/><path fill="#7c2f3f" d="M145.0 113v-10c0-5 3-6 5-8c2 2 5 3 5 8v10z"/><path fill="#fff0d9" d="M167.0 113v-10c0-5 3-6 5-8c2 2 5 3 5 8v10z"/><path fill="#f7b4a4" d="M184.0 92c0-9 5-10 10.0-15c5 5 10.0 6 10.0 15z"/><path fill="#fff0d9" d="M189.0 113v-10c0-5 3-6 5-8c2 2 5 3 5 8v10z"/><path fill="#7c2f3f" d="M211.0 113v-10c0-5 3-6 5-8c2 2 5 3 5 8v10z"/><path fill="#f7b4a4" d="M228.0 92c0-9 5-10 10.0-15c5 5 10.0 6 10.0 15z"/><path fill="#fff0d9" d="M233.0 113v-10c0-5 3-6 5-8c2 2 5 3 5 8v10z"/><path fill="#dd746d" d="M48.0 150V122h204v28z"/><path fill="#f7b4a4" d="M52.0 124c0-9 5-10 10.0-15c5 5 10.0 6 10.0 15z"/><path fill="#7c2f3f" d="M57.0 145v-10c0-5 3-6 5-8c2 2 5 3 5 8v10z"/><path fill="#fff0d9" d="M79.0 145v-10c0-5 3-6 5-8c2 2 5 3 5 8v10z"/><path fill="#f7b4a4" d="M96.0 124c0-9 5-10 10.0-15c5 5 10.0 6 10.0 15z"/><path fill="#fff0d9" d="M101.0 145v-10c0-5 3-6 5-8c2 2 5 3 5 8v10z"/><path fill="#7c2f3f" d="M123.0 145v-10c0-5 3-6 5-8c2 2 5 3 5 8v10z"/><path fill="#f7b4a4" d="M140.0 124c0-9 5-10 10.0-15c5 5 10.0 6 10.0 15z"/><path fill="#fff0d9" d="M145.0 145v-10c0-5 3-6 5-8c2 2 5 3 5 8v10z"/><path fill="#fff0d9" d="M167.0 145v-10c0-5 3-6 5-8c2 2 5 3 5 8v10z"/><path fill="#f7b4a4" d="M184.0 124c0-9 5-10 10.0-15c5 5 10.0 6 10.0 15z"/><path fill="#7c2f3f" d="M189.0 145v-10c0-5 3-6 5-8c2 2 5 3 5 8v10z"/><path fill="#fff0d9" d="M211.0 145v-10c0-5 3-6 5-8c2 2 5 3 5 8v10z"/><path fill="#f7b4a4" d="M228.0 124c0-9 5-10 10.0-15c5 5 10.0 6 10.0 15z"/><path fill="#fff0d9" d="M233.0 145v-10c0-5 3-6 5-8c2 2 5 3 5 8v10z"/><path fill="#c9605c" d="M26.0 184V154h248v30z"/><path fill="#fff0d9" d="M35.0 179v-10c0-5 3-6 5-8c2 2 5 3 5 8v10z"/><path fill="#f7b4a4" d="M52.0 156c0-9 5-10 10.0-15c5 5 10.0 6 10.0 15z"/><path fill="#fff0d9" d="M57.0 179v-10c0-5 3-6 5-8c2 2 5 3 5 8v10z"/><path fill="#7c2f3f" d="M79.0 179v-10c0-5 3-6 5-8c2 2 5 3 5 8v10z"/><path fill="#f7b4a4" d="M96.0 156c0-9 5-10 10.0-15c5 5 10.0 6 10.0 15z"/><path fill="#fff0d9" d="M101.0 179v-10c0-5 3-6 5-8c2 2 5 3 5 8v10z"/><path fill="#fff0d9" d="M123.0 179v-10c0-5 3-6 5-8c2 2 5 3 5 8v10z"/><path fill="#f7b4a4" d="M140.0 156c0-9 5-10 10.0-15c5 5 10.0 6 10.0 15z"/><path fill="#7c2f3f" d="M145.0 179v-10c0-5 3-6 5-8c2 2 5 3 5 8v10z"/><path fill="#fff0d9" d="M167.0 179v-10c0-5 3-6 5-8c2 2 5 3 5 8v10z"/><path fill="#f7b4a4" d="M184.0 156c0-9 5-10 10.0-15c5 5 10.0 6 10.0 15z"/><path fill="#fff0d9" d="M189.0 179v-10c0-5 3-6 5-8c2 2 5 3 5 8v10z"/><path fill="#7c2f3f" d="M211.0 179v-10c0-5 3-6 5-8c2 2 5 3 5 8v10z"/><path fill="#f7b4a4" d="M228.0 156c0-9 5-10 10.0-15c5 5 10.0 6 10.0 15z"/><path fill="#fff0d9" d="M233.0 179v-10c0-5 3-6 5-8c2 2 5 3 5 8v10z"/><path fill="#fff0d9" d="M255.0 179v-10c0-5 3-6 5-8c2 2 5 3 5 8v10z"/><rect y="184" width="300" height="20" fill="#a94a4e"/></svg><figcaption>Hello from Jaipur</figcaption></figure>
+              <a class="item badge" href="#experience"><img src="assets/avatar.png" alt=""><b>Adhya Jain</b><span>AI/ML intern</span><span>Capgemini, summer 2026</span></a>
+              <img class="item free hoops" src="assets/board/hoops.webp" alt="">
+              <a class="item route" href="#work" data-stop="delivery route optimizer"><svg viewBox="0 0 100 46" aria-hidden="true"><path d="M8 38L24 14l18 14L58 8l14 22 20-18" fill="none" stroke="#ff997f" stroke-width="3" stroke-linejoin="round"/><g fill="#fff"><circle cx="8" cy="38" r="4"/><circle cx="24" cy="14" r="4"/><circle cx="42" cy="28" r="4"/><circle cx="58" cy="8" r="4"/><circle cx="72" cy="30" r="4"/><circle cx="92" cy="12" r="4"/></g></svg><strong>173</strong><span>of 174 real Amazon routes, planned better than Google OR-Tools</span><b>Delivery Route Optimizer</b></a>
+              <img class="item free cup" src="assets/board/cup.webp" alt="A strawberry matcha">
+              <a class="item paper-poster" href="#work" data-stop="faces in low resolution"><img src="assets/board/lowres.webp" alt=""><b>Can you tell who this is?</b><span>A paper I co-wrote, accepted at ICACCM 2026</span></a>
+              <div class="item rosette"><svg viewBox="0 0 100 130" aria-hidden="true"><path d="M30 80l-10 46 18-9 12 13V84zM70 80l10 46-18-9-12 13V84z" fill="#5f1fa0"/><polygon points="50.0,5.0 56.5,0.4 61.6,6.5 69.1,3.8 72.5,11.0 80.4,10.3 81.8,18.2 89.7,19.6 89.0,27.5 96.2,30.9 93.5,38.4 99.6,43.5 95.0,50.0 99.6,56.5 93.5,61.6 96.2,69.1 89.0,72.5 89.7,80.4 81.8,81.8 80.4,89.7 72.5,89.0 69.1,96.2 61.6,93.5 56.5,99.6 50.0,95.0 43.5,99.6 38.4,93.5 30.9,96.2 27.5,89.0 19.6,89.7 18.2,81.8 10.3,80.4 11.0,72.5 3.8,69.1 6.5,61.6 0.4,56.5 5.0,50.0 0.4,43.5 6.5,38.4 3.8,30.9 11.0,27.5 10.3,19.6 18.2,18.2 19.6,10.3 27.5,11.0 30.9,3.8 38.4,6.5 43.5,0.4" fill="#8230c9"/><circle cx="50" cy="50" r="35" fill="#fff7e2"/></svg><b>Dean's<br>List</b></div>
+              <a class="item ticket" href="#education"><span>B.Tech, AI and ML</span><b>Manipal University Jaipur</b><span>2024 to 2028</span></a>
+              <button type="button" class="item record" id="record"><i aria-hidden="true"></i><span>On repeat</span><b></b><span></span></button>
+              <img class="item free daisy" src="assets/board/daisy.webp" alt=""><img class="item free cherry" src="assets/board/cherry.webp" alt="">
+              <img class="item free star" src="assets/board/star.webp" alt=""><img class="item free heart" src="assets/board/heart.webp" alt="">
+            </div></div>
+
+            <!-- Back: the newest cards from the art gallery -->
+            <div class="side back" id="back" inert>
+              <div class="back-top"><h2>The art gallery</h2><button type="button" data-open-gallery>See every card</button></div>
+              <ul class="pins" data-pins="back"><li class="slip blank"><button type="button" class="paper"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 39l3-11L33 7l8 8-21 21zM28 12l8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>This one's blank. Fill it in!</button></li></ul>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="flip" id="flip" data-gallery>Flip the board to see the art gallery</button>
+      </div>
+      <div class="kit" id="kit">
+        <h2>What I work with</h2>
+        <!-- The back of the laptop. Its stickers come from skills.js -->
+        <div class="lid" id="lid"><img class="lid-bow" src="assets/board/bow.webp" alt=""></div>
+      </div>
+    </div>
+    <!-- Questions visitors can tap. The answers are in chat.js -->
+    <div class="chat" id="chat">
+      <div class="bubble" id="bubble" role="status"></div>
+      <div class="asks" id="asks" role="group" aria-label="Ask Adhya a question"></div>
+    </div>
+    <div class="dim" id="dim"></div>
+  </div>
+</section>
+
+<!-- 2. The projector. Slides come from projects.js -->
+<section class="room" id="work" aria-label="Projects">
+  <div class="pin" id="roomPin">
+    <svg class="beam" id="beam" aria-hidden="true"><defs><linearGradient id="beamFill" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e9dcff" stop-opacity=".62"/><stop offset="1" stop-color="#e9dcff" stop-opacity=".10"/></linearGradient></defs><polygon fill="url(#beamFill)"/></svg>
+    <div class="slides" id="slides"></div>
+    <div class="wall" id="wall"></div>
+    <div class="projector" id="projector" aria-hidden="true">
+      <svg viewBox="0 0 240 190">
+        <g class="reel"><circle cx="78" cy="46" r="40" fill="#d9d0e8"/><g fill="#3b2a4f"><circle cx="78" cy="25" r="9"/><circle cx="98" cy="40" r="9"/><circle cx="90" cy="63" r="9"/><circle cx="66" cy="63" r="9"/><circle cx="58" cy="40" r="9"/></g><circle cx="78" cy="46" r="5" fill="#9340db"/></g>
+        <g class="reel"><circle cx="156" cy="58" r="28" fill="#c5b8db"/><g fill="#3b2a4f"><circle cx="156" cy="43" r="6"/><circle cx="170" cy="54" r="6"/><circle cx="165" cy="70" r="6"/><circle cx="147" cy="70" r="6"/><circle cx="142" cy="54" r="6"/></g><circle cx="156" cy="58" r="4" fill="#9340db"/></g>
+        <path d="M52 172l-12 16M168 172l12 16" stroke="#a99bc2" stroke-width="10" stroke-linecap="round"/>
+        <rect x="26" y="84" width="168" height="92" rx="20" fill="#f3eefb"/>
+        <rect x="26" y="150" width="168" height="26" rx="13" fill="#cfc3e2"/>
+        <rect x="190" y="102" width="26" height="46" rx="6" fill="#a99bc2"/><rect x="212" y="96" width="16" height="58" rx="7" fill="#fff"/>
+        <circle cx="62" cy="117" r="15" fill="#9340db"/><path d="M62 117l7-8" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+        <g stroke="#bfb1d6" stroke-width="6" stroke-linecap="round"><path d="M98 106h62M98 119h62M98 132h62"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Experience, education and the full skill list -->
+<section class="exp" id="experience">
+  <h2>Where I've worked</h2>
+  <article>
+    <p class="when">May to July 2026</p>
+    <div>
+      <h3>AI/ML intern</h3>
+      <p class="where">Capgemini, paid internship</p>
+      <ul>
+        <li>Worked on AI-driven solutions using multi-agent systems for supply chain optimization, exploring collaborative agent-based decision-making and operational efficiency.</li>
+        <li>Developed and explored RAG-based workflows using MCP servers, LangGraph and CrewAI, with Neo4j for graph-based knowledge representation.</li>
+        <li>Worked with Docker and Apache Kafka, gaining hands-on experience with containerized services and event-driven workflows.</li>
+        <li>Contributed to AI red teaming for cybersecurity applications, evaluating AI systems for vulnerabilities, robustness, adversarial risks and security weaknesses.</li>
+      </ul>
+    </div>
+  </article>
+  <article>
+    <p class="when">July 2025</p>
+    <div>
+      <h3>Front-end developer intern</h3>
+      <p class="where">raahi.online, a college-incubated startup</p>
+      <ul>
+        <li>Assisted in front-end development and handled the social media team.</li>
+      </ul>
+    </div>
+  </article>
+</section>
+
+<section class="exp study" id="education">
+  <h2>What I've studied</h2>
+  <article>
+    <p class="when">2024 to 2028</p>
+    <div>
+      <h3>B.Tech, Computer Science (AI and Machine Learning)</h3>
+      <p class="where">Manipal University Jaipur</p>
+      <ul>
+        <li>Dean's List, with a 9+ CGPA in the 3rd and 5th semesters.</li>
+        <li>Coursework: Data Structures and Algorithms, DBMS, Python, Principles of AI, Machine Learning, Computer Networks, Automata, Recommender Systems, NoSQL, Operating Systems.</li>
+      </ul>
+    </div>
+  </article>
+  <article>
+    <p class="when">Certificates</p>
+    <div>
+      <ul>
+        <li>NPTEL: Data Structures and Algorithms, and Design and Analysis of Algorithms</li>
+        <li>Udemy: Full Stack Web Development (61 hours)</li>
+      </ul>
+    </div>
+  </article>
+</section>
+
+<!-- 4. The art gallery: the newest cards. All of them open from "See every card" -->
+<section class="art" id="art" data-gallery>
+  <div class="art-say">
+    <h2>The art gallery</h2>
+    <p>Drawings and notes from people who stopped by. Add yours, one card each.</p>
+    <div><button type="button" class="draw" data-draw>Draw something</button><a href="#gallery">See every card</a></div>
+  </div>
+  <ul class="pins" data-pins="art"><li class="slip blank"><button type="button" class="paper"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 39l3-11L33 7l8 8-21 21zM28 12l8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>This one's blank. Fill it in!</button></li></ul>
+</section>
+
+<!-- 5. Contact -->
+<section class="bye" id="contact">
+  <h2>Let's make something together.</h2>
+  <a class="mail" href="mailto:adhyajainn14@gmail.com">adhyajainn14@gmail.com</a>
+  <ul>
+    <li><a href="https://www.linkedin.com/in/adhya-jain-ba3049383/" target="_blank" rel="noopener">LinkedIn</a></li>
+    <li><a href="https://github.com/justanothercseguy" target="_blank" rel="noopener">GitHub</a></li>
+    <li><a href="https://forms.gle/9kHKHQHF5914APHc9" target="_blank" rel="noopener">Send a private message</a></li>
+    <li data-gallery><a href="#gallery">Art gallery</a></li>
+  </ul>
+</section>
+
+</main>
+
+<dialog class="more" id="more" aria-labelledby="moreTitle">
+  <button type="button" id="moreClose" aria-label="Close details">Close</button>
+  <h2 id="moreTitle"></h2>
+  <ul id="moreList"></ul>
+</dialog>
+
+<!-- Every card in the art gallery. Opens from the gallery section, the back of the board, or a link ending in #gallery -->
+<dialog class="gallery" id="gallery" aria-labelledby="galleryTitle">
+  <button type="button" class="gallery-close" id="galleryClose">Back to the site</button>
+  <h2 id="galleryTitle">The art gallery</h2>
+  <p class="board-how">Drawings and notes from people who stopped by. Add yours, one card each.</p>
+  <p class="board-how thanks" hidden>Yours is up. Thank you!</p>
+  <ul class="pins" data-pins="all"><li class="slip blank"><button type="button" class="paper"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 39l3-11L33 7l8 8-21 21zM28 12l8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>This one's blank. Fill it in!</button></li></ul>
+  <button type="button" class="board-more" id="boardMore" hidden>Show older cards</button>
+  <p class="board-note" id="boardNote" role="status"></p>
+</dialog>
+
+<dialog class="maker" id="maker" aria-label="Make a card for the board">
+  <form>
+    <div class="sheet" id="makerPaper">
+      <textarea id="makerNote" maxlength="140" rows="1" placeholder="write here" aria-label="Your note"></textarea>
+      <canvas id="makerInk" width="1000" height="1000" role="img" aria-label="Drawing area"></canvas>
+    </div>
+    <div class="tools">
+      <div class="modes" role="group" aria-label="Draw or write">
+        <button type="button" id="modeDraw" aria-pressed="true">Draw</button>
+        <button type="button" id="modeWrite" aria-pressed="false">Write</button>
+      </div>
+      <div class="dots" id="pens" role="group" aria-label="Pen colour"></div>
+      <div class="dots" id="widths" role="group" aria-label="Pen thickness"></div>
+      <div class="dots" id="papers" role="group" aria-label="Paper colour"></div>
+      <div class="undo"><button type="button" id="undo">Undo</button><button type="button" id="clear">Clear</button></div>
+      <label for="makerName">Your name, if you like</label>
+      <input id="makerName" maxlength="24" autocomplete="off">
+      <p id="makerSays" role="alert"></p>
+      <div class="ends"><button type="button" id="makerClose">Cancel</button><button type="submit" id="makerGo">Pin it</button></div>
+    </div>
+  </form>
+</dialog>
+
+<!-- The songs are in songs.js -->
+<section class="tunes" id="tunes" aria-label="Songs" hidden>
+  <div class="tunes-top"><h2>In my headphones</h2><button type="button" id="tunesClose">Close</button></div>
+  <div class="embed" id="embed"><div></div></div>
+  <p id="tunesSays" role="status"></p>
+  <ul class="songs" id="songs"></ul>
+  <form id="suggest" data-gallery>
+    <h3>Add a song to my playlist</h3>
+    <label for="songLink">Spotify song link</label><input id="songLink" maxlength="300" autocomplete="off" inputmode="url" placeholder="https://open.spotify.com/track/">
+    <label for="songFrom">Your name, if you like</label><input id="songFrom" maxlength="24" autocomplete="off">
+    <button type="submit">Add it</button>
+    <p id="suggestSays" role="status"></p>
+  </form>
+</section>
+
+<!-- Music player: also skips between sections -->
+<aside class="pod" id="pod" aria-label="Music and section player">
+  <button type="button" class="pod-screen" id="podOpen" aria-expanded="false" aria-controls="tunes" title="Change song"><b id="podSong"></b><span id="podTitle">hello</span><i><u id="podBar"></u></i></button>
+  <div class="wheel">
+    <button type="button" id="podTop" aria-label="Back to top">menu</button>
+    <button type="button" id="podPrev" aria-label="Previous section"><svg viewBox="0 0 20 12"><path d="M10 0v12L0 6zM20 0v12L10 6z"/></svg></button>
+    <button type="button" id="podPlay" aria-label="Play music" aria-pressed="false"></button>
+    <button type="button" id="podNext" aria-label="Next section"><svg viewBox="0 0 20 12"><path d="M0 0l10 6L0 12zM10 0l10 6-10 6z"/></svg></button>
+    <span aria-hidden="true"><svg viewBox="0 0 20 12"><path d="M0 0l9 6-9 6zM12 0h3v12h-3zM17 0h3v12h-3z"/></svg></span>
+  </div>
+</aside>
+
+<script src="projects.js"></script>
+<script src="skills.js"></script>
+<script src="assets/skill-icons.js"></script>
+<script src="board.js"></script>
+<script src="head.js"></script>
+<script src="main.js"></script>
+<script src="songs.js"></script>
+<script src="music.js"></script>
+<script src="chat.js"></script>
+</body>
+</html>

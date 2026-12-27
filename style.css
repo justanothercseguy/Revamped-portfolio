@@ -231,6 +231,12 @@ a.item:hover{translate:0 -4px}
 .board-more{display:block;margin:44px auto 0;padding:12px 22px;border-radius:99px;background:var(--ink);color:#fff;font-weight:600}
 .board-note{margin-top:26px;font-size:16px}
 .board-note:empty{display:none}
+.owner{margin-top:56px;font-size:15px}
+.owner button{text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+.owner div:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px}
+.owner input{font:inherit;font-size:16px;color:inherit;background:#fff;border:0;border-radius:10px;padding:10px 12px;width:min(260px,100%)}
+.owner .go{background:var(--ink);color:#fff;text-decoration:none;border-radius:99px;padding:10px 18px}
+.owner p{margin-top:8px}
 .slip.new{animation:pinned .55s cubic-bezier(.3,1.5,.5,1)}
 @keyframes pinned{from{transform:translateY(-60px) rotate(12deg) scale(1.25);opacity:0}}
 [hidden]{display:none!important}

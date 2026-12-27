@@ -1,6 +1,6 @@
 SETTING UP THE BOARD
-Until you do this, the board works only as a preview on your own computer,
-and stays hidden on the published site. Visitors never sign in, and
+Until you do this, each visitor's card and songs show only in their own
+browser, and the site tells them so. Visitors never sign in, and
 everything here fits Supabase's free plan.
 
 1. Supabase
@@ -19,15 +19,15 @@ everything here fits Supabase's free plan.
      const BOARD_URL = "https://YOUR-PROJECT.supabase.co/functions/v1/board";
 
 DELETING CARDS
-Open your site with  #owner=YOUR_OWNER_KEY  on the end of the address.
-That browser then shows Remove on every card, drawings and notes alike.
-Cards a visitor reported appear with a dashed outline, with Put back too.
-Open the site with  #owner=off  to leave. Keep the link private.
+Open the art gallery with "See every card", go to the very bottom, press
+Owner and type your OWNER_KEY. That browser then shows Remove on every
+card, drawings and notes alike. Cards a visitor reported appear with a
+dashed outline, with Put back too. Press Sign out in the same place to leave.
 
 THE PLAYLIST
 It uses the same setup. Visitors paste a Spotify song link and it joins your
 playlist straight away, for everyone. The title comes from Spotify itself.
-With your owner link open, click the song sign: every added song has a
+While signed in as the owner, click the song sign: every added song has a
 Remove button, and a removed song can't be added again.
 Your own songs are in songs.js.
 

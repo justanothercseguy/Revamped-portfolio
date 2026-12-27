@@ -1,12 +1,14 @@
-const BOARD_URL = "";   // the address of your Supabase function, see board-setup/README.txt
+const BOARD_URL = "https://phbtpsoncrioueatmpcj.supabase.co/functions/v1/board";   // the address of your Supabase function, see board-setup/README.txt
 
 /* The soft board: every visitor can draw or write one card, and it is pinned straight away. */
 (() => {
   const $ = id => document.getElementById(id);
-  const local = location.protocol === "file:" || ["localhost", "127.0.0.1"].includes(location.hostname);
-  if (!BOARD_URL && !local) {                 // not connected yet: keep it off the published site
-    document.querySelectorAll("[data-gallery]").forEach(n => { n.hidden = true; });
-    return;
+  if (!BOARD_URL) {                           // not connected yet: say that cards stay with the person who made them
+    document.querySelectorAll(".art-say p, .board-how:not(.thanks)").forEach(n => { n.textContent = "Draw something or leave a note, one card each. For now, only you will see your card, in this browser."; });
+    document.querySelector(".thanks").textContent = "Yours is up, just for you for now. Thank you!";
+    const hint = document.createElement("p");
+    hint.textContent = "For now, only you will see this card.";
+    $("makerSays").before(hint);
   }
 
   const PAPERS = ["#ffffff", "#dcebb9", "#ffe9a8", "#e4d8fa", "#cfe6f7"];
@@ -136,7 +138,7 @@ const BOARD_URL = "";   // the address of your Supabase function, see board-setu
     if (owner) {
       if (pin.state === "reported") { li.classList.add("reported"); foot.append(button("Put back", e => act("restore").then(() => e.target.remove()))); }
       foot.append(guard(button("Remove"), "Remove for good?", "remove"));
-    } else if (!BOARD_URL) foot.append(button("Clear preview", () => act("remove").then(() => fresh(false))));
+    } else if (!BOARD_URL) foot.append(button("Remove", () => act("remove").then(() => fresh(false))));
     else if (!pin.mine) foot.append(guard(button("Report"), "Hide this card?", "report"));
     li.append(paper, foot);
     return li;
@@ -162,7 +164,7 @@ const BOARD_URL = "";   // the address of your Supabase function, see board-setu
       if (data.pins.length) oldest = data.pins[data.pins.length - 1].id;
       $("boardMore").hidden = !data.more;
       fresh(data.used);
-      $("boardNote").textContent = BOARD_URL ? "" : "Preview: cards stay in this browser until the board is connected.";
+      $("boardNote").textContent = "";
     } catch (e) {
       if (e.code === "owner") keep.set("board-owner", null);
       $("boardNote").textContent = PROBLEMS[e.code] || "The board couldn't load. Please refresh to try again.";
@@ -171,7 +173,7 @@ const BOARD_URL = "";   // the address of your Supabase function, see board-setu
   }
   $("boardMore").onclick = show;
   const ready = show();
-  window.board = { ask, ready, problems: PROBLEMS, isOwner: () => owner || !BOARD_URL };   // music.js keeps the playlist the same way
+  window.board = { ask, ready, problems: PROBLEMS, isOwner: () => owner || !BOARD_URL, shared: !!BOARD_URL };   // music.js keeps the playlist the same way
 
   /* ── The full gallery, at a link ending in #gallery ─────── */
   const gallery = $("gallery");
@@ -181,6 +183,36 @@ const BOARD_URL = "";   // the address of your Supabase function, see board-setu
   $("galleryClose").onclick = () => gallery.close();
   gallery.onclose = () => { if (location.hash === "#gallery") history.replaceState(null, "", location.pathname + location.search); };
   route();
+
+  /* ── Signing in as the owner, at the foot of the full gallery ─ */
+  const door = $("owner"), doorOpen = $("ownerOpen"), doorSays = $("ownerSays");
+  ready.then(() => {
+    door.hidden = !BOARD_URL;
+    if (!owner) return;
+    doorOpen.textContent = "Sign out"; doorOpen.removeAttribute("aria-expanded");
+    doorSays.textContent = "You're signed in. You can remove any card, and any song a visitor added.";
+  });
+  doorOpen.onclick = () => {
+    if (owner) { keep.set("board-owner", null); location.reload(); return; }
+    const show = $("ownerAsk").hidden;
+    $("ownerAsk").hidden = !show;
+    doorOpen.setAttribute("aria-expanded", show);
+    if (show) $("ownerKey").focus();
+  };
+  door.onsubmit = async e => {
+    e.preventDefault();
+    const go = door.querySelector(".go");
+    go.disabled = true; doorSays.textContent = "";
+    keep.set("board-owner", $("ownerKey").value.trim());
+    try {
+      if (!(await ask({ do: "list" })).owner) throw new Error();
+      location.reload();                        // everything comes back with its Remove button
+    } catch (err) {
+      keep.set("board-owner", null);
+      doorSays.textContent = { owner: PROBLEMS.owner, busy: "Too many tries today. Please try again tomorrow." }[err.code] || "That didn't go through. Please try again.";
+      go.disabled = false;
+    }
+  };
 
   /* ── Making a card ──────────────────────────────────────── */
   const box = $("maker"), sheet = $("makerPaper"), canvas = $("makerInk"), note = $("makerNote"), says = $("makerSays");

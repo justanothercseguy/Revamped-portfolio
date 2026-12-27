@@ -7,7 +7,7 @@ const CHAT = [
   { ask: "What have you built?", say: "Web apps, AI that can see, and algorithms for messy problems. Too much for one speech bubble, so go have a look!", show: ["See my projects", "#work"] },
   { ask: "Where have you worked?", say: "I was an AI/ML intern at Capgemini in summer 2026, working on multi-agent systems and AI red teaming. Before that, I did front-end at raahi.online.", show: ["See my experience", "#experience"] },
   { ask: "What are you drinking?", say: "Strawberry matcha! Watch.", sip: true },
-  { ask: "What do you do for fun?", say: "Playing one song until everyone around me knows the words, hunting for good matcha, and redecorating things that were already fine.", todo: true },
+  { ask: "What do you do for fun?", say: "Playing one song until everyone around me knows the words, hunting for good matcha, and redecorating things that were already fine." },
   { ask: "Can I draw you something?", say: "Yes please! Everyone who visits gets one card in my art gallery.", show: ["Go to the art gallery", "#art"], gallery: true },
   { ask: "How do I reach you?", say: "Email is best. I'm on LinkedIn too.", show: ["Get in touch", "#contact"] }
 ];

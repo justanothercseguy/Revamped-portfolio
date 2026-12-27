@@ -158,7 +158,7 @@
       try {
         const { song } = await board.ask({ do: "song", track, name: $("songFrom").value.trim() });
         add(song); label(); form.reset();
-        says.textContent = `"${song.title}" is on the playlist!`;
+        says.textContent = `"${song.title}" is on the playlist${board.shared ? "" : ", just for you for now"}!`;
         $("songs").children[list.findIndex(s => s.track === track)].scrollIntoView({ block: "nearest" });
       } catch (err) {
         says.textContent = {

@@ -211,6 +211,15 @@
   <ul class="pins" data-pins="all"><li class="slip blank"><button type="button" class="paper"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 39l3-11L33 7l8 8-21 21zM28 12l8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>This one's blank. Fill it in!</button></li></ul>
   <button type="button" class="board-more" id="boardMore" hidden>Show older cards</button>
   <p class="board-note" id="boardNote" role="status"></p>
+  <!-- Only for you: type your OWNER_KEY here to get a Remove button on every card and song -->
+  <form class="owner" id="owner" hidden>
+    <button type="button" id="ownerOpen" aria-expanded="false" aria-controls="ownerAsk">Owner</button>
+    <div id="ownerAsk" hidden>
+      <label for="ownerKey">Owner key</label><input id="ownerKey" type="password" autocomplete="current-password" required>
+      <button type="submit" class="go">Sign in</button>
+    </div>
+    <p id="ownerSays" role="status"></p>
+  </form>
 </dialog>
 
 <dialog class="maker" id="maker" aria-label="Make a card for the board">

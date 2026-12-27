@@ -132,11 +132,11 @@
     vw = root.clientWidth; vh = innerHeight;
     const pin = document.querySelector(".pin");
     if (!calm) vh = pin.clientHeight;
-    const narrow = vw <= 820 || vw <= vh;
+    const narrow = (vw <= 820 && vh > 480) || vw <= vh;
     kind = vw <= vh ? "tall" : "wide";
     const d = DEVICE[kind];
     if (!$("body").src.endsWith(d.src)) $("body").src = d.src;
-    const height = Math.min(vw <= vh ? vh - 294 : vh * (narrow ? 0.77 : 0.93), vw * (narrow ? 1.36 : 0.8)), width = height * SHAPE;
+    const height = Math.min(narrow ? vh - 294 : vh * 0.93, vw * (narrow ? 1.36 : 0.8)), width = height * SHAPE;
     fig = { left: (vw - width) / 2 - (vw <= vh ? vw * 0.07 : 0), top: vh - height + 12, w: width, h: height };
     figure.style.width = `${width}px`;
     figure.style.height = `${height}px`;
@@ -148,8 +148,33 @@
     }
     overflow = Math.max(0, board.offsetHeight + board.offsetTop + 84 - vh);
     lidOver = calm ? 0 : Math.max(0, kit.scrollHeight - vh);
+    fitRoom();
     fitFrame();
     aimBeam();
+  }
+
+  /* Leaves space for the words, the buttons and the projector at any window size:
+     the picture shrinks first, then the projector, and as a last resort it goes. */
+  function fitRoom() {
+    const machine = $("projector"), all = deck.map(d => d.s), h = innerHeight;
+    room.style.removeProperty("--fit");
+    room.classList.remove("dark-lens");
+    machine.style.width = "";
+    if (getComputedStyle(machine).display === "none") return;           // phones held sideways
+    const words = Math.max(...all.map(s => s.offsetHeight));
+    const foot = machine.offsetHeight + parseFloat(getComputedStyle(machine).bottom) + 14;
+    const stacked = all[0].offsetTop >= wall.offsetTop + wall.offsetHeight;
+    if (stacked) {
+      const rest = h - wall.offsetTop - (all[0].offsetTop - wall.offsetTop - wall.offsetHeight) - words;
+      const keep = rest - foot >= Math.min(170, wall.offsetHeight);
+      if (!keep) room.classList.add("dark-lens");
+      const tall = Math.max(110, rest - (keep ? foot : 86));            // 86 clears the play button
+      if (tall < wall.offsetHeight) room.style.setProperty("--fit", `${Math.floor(tall * 1.83)}px`);
+    } else {
+      const spare = h - (all[0].offsetTop + words) - (foot - machine.offsetHeight);
+      if (spare < 56) room.classList.add("dark-lens");
+      else if (spare < machine.offsetHeight) machine.style.width = `${Math.floor(machine.offsetWidth * spare / machine.offsetHeight)}px`;
+    }
   }
 
   function aimBeam() {

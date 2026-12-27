@@ -34,21 +34,22 @@ const PROJECTS = [
   },
   {
     title: "Coupon Targeting",
-    note: "Causal machine learning",
+    note: "Live app",
     about: "Finds the customers a coupon would actually persuade, not the ones who were going to buy anyway. Built on a real randomized ad experiment with 14 million users.",
     points: [
       "Wrote four uplift models from scratch on LightGBM (S-, T- and X-learners, and class transformation), along with the metrics that judge them, and cross-checked them against scikit-uplift and CausalML.",
       "In the 10% of users the X-learner picked, ads added 6.15 percentage points to the visit rate, against 5.13 for the usual approach of targeting likely buyers (Criteo data, average of 5 runs). For actual purchases, it did not beat the usual approach.",
       "Scored all 14 million users in about 200 seconds, and built a FastAPI service that answers for one customer in about 7 ms on a local machine.",
-      "Built a React site where a shop can upload a past campaign, get its own model, and see whether a customer is worth a coupon and why. It refuses to train when the past coupons weren't given out at random.",
-      "These are offline tests on public data, and the money figures in the app are simulated."
+      "Shipped a live app where a shop uploads its customer list and budget, and gets back who to send a discount to, who to skip and why. Each shop can train its own model on a past campaign, and it refuses to train when the past coupons weren't given out at random.",
+      "These are offline tests on public data, and the money figures in the app are estimates, with a simulated demo store.",
+      "The demo asks you to make an account first. It runs on free hosting, so the first page can take about a minute while the server wakes up."
     ],
     built: ["Python", "LightGBM", "FastAPI", "React", "Docker"],
     image: "assets/coupon-targeting.jpg",
-    alt: "The coupon targeting app with a simulated customer: it says to send the coupon, with an estimated 18.1 point uplift",
-    demo: "",
-    code: "",
-    embed: false
+    alt: "The coupon targeting app checking a simulated customer: it says to send a discount, with an estimated 18.1 point uplift",
+    demo: "https://coupon-targeting.vercel.app",
+    code: "https://github.com/justanothercseguy/Coupon-Targeting",
+    embed: true
   },
   {
     title: "DenseViTQ1Net",
@@ -83,19 +84,20 @@ const PROJECTS = [
   },
   {
     title: "AlignTrack",
-    note: "Demo coming soon",
-    about: "A personal tracker for clear aligner treatment: daily wear time, aligner changes, appointments and questions for the orthodontist, in one place.",
+    note: "Live app",
+    about: "A personal tracker for clear aligner treatment: daily wear time, aligner changes, appointments and questions for the orthodontist, in one place. Installs on iPhone and Android.",
     points: [
       "Start and stop timer with a live progress ring, plus manual entries, compared with a daily wear target.",
       "Aligner schedule that keeps planned and actual change dates apart, and recalculates every later set when a date moves.",
       "Journal for symptoms and issues, with questions flagged for the next visit.",
-      "Installable on a phone as a PWA, with reminders for change days and appointments."
+      "Installs like an app, with reminders for change days and appointments. Open the live demo on your phone, then on iPhone tap Share and Add to Home Screen in Safari, or on Android tap Install app in the Chrome menu.",
+      "The demo asks you to make an account first. Its server runs on free hosting, so the first sign-in can take about a minute while it wakes up."
     ],
     built: ["React", "TypeScript", "Node.js", "Express", "MongoDB"],
     image: "assets/aligntrack.jpg",
     alt: "The AlignTrack dashboard with sample data, on day 7 of a 10 day aligner set",
-    demo: "",
+    demo: "https://align-track-ashy.vercel.app",
     code: "https://github.com/justanothercseguy/AlignTrack",
-    embed: false
+    embed: true
   }
 ];

@@ -42,4 +42,37 @@ const CHAT = [
     };
     asks.append(b);
   });
+
+  /* When the questions sit in one long row, a mouse can drag it or use the arrow. Touch swipes by itself. */
+  const next = document.createElement("button");
+  next.type = "button"; next.className = "asks-next";
+  asks.after(next);
+  const end = () => asks.scrollWidth - asks.clientWidth;
+  const arrow = () => {
+    const back = asks.scrollLeft > end() - 4;
+    next.hidden = end() < 4;
+    next.classList.toggle("back", back);
+    next.setAttribute("aria-label", back ? "Back to the first questions" : "More questions");
+  };
+  next.onclick = () => asks.scrollTo({ left: next.classList.contains("back") ? 0 : asks.scrollLeft + asks.clientWidth * .6, behavior: calm ? "auto" : "smooth" });
+  asks.addEventListener("scroll", arrow, { passive: true });
+  addEventListener("resize", arrow);
+  document.fonts.ready.then(arrow);
+  arrow();
+
+  let from = null, dragged = false;
+  asks.addEventListener("pointerdown", e => {
+    dragged = false;
+    if (e.pointerType === "mouse" && e.button === 0 && end() > 4) from = { x: e.clientX, left: asks.scrollLeft };
+  });
+  addEventListener("pointermove", e => {
+    if (!from) return;
+    if (!(e.buttons & 1)) { from = null; return; }
+    if (Math.abs(e.clientX - from.x) > 5) dragged = true;
+    if (dragged) asks.scrollLeft = from.left - (e.clientX - from.x);
+  });
+  addEventListener("pointerup", () => { from = null; });
+  asks.addEventListener("click", e => {                    // letting go after a drag isn't a click
+    if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; }
+  }, true);
 })();
